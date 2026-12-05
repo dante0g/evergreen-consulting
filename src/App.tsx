@@ -203,10 +203,10 @@ export default function App() {
                 <figure className="film-frame" key={src}>
                   <img
                     src={src}
-                    alt={`Manos Agave film still ${index + 1}`}
+                    alt={`Manos Agave 35mm film still ${index + 1}`}
                     loading="lazy"
-                    width={1200}
-                    height={1500}
+                    width={1600}
+                    height={1081}
                   />
                 </figure>
               ))}

@@ -413,17 +413,14 @@ p {
 }
 
 .photo-grid--film {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.slot,
-.film-frame {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--sage) 12%, var(--stone));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 1rem;
 }
 
 .slot {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sage) 12%, var(--stone));
   display: grid;
   place-items: end start;
   padding: 0.65rem;
@@ -434,21 +431,16 @@ p {
   letter-spacing: 0.06em;
 }
 
+/* Full-frame film stills — no crop; natural landscape ratio */
+.film-frame {
+  margin: 0;
+  background: color-mix(in srgb, var(--sage-deep) 8%, var(--stone));
+}
+
 .film-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms var(--ease-out);
-}
-
-.film-frame:hover img {
-  transform: scale(1.04);
-}
-
-.film-frame:nth-child(4),
-.film-frame:nth-child(9) {
-  grid-column: span 2;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  display: block;
 }
 
 /* ——— Deck placeholder ——— */
@@ -553,13 +545,8 @@ p {
   }
 
   .photo-grid--film {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .film-frame:nth-child(5),
-  .film-frame:nth-child(8) {
-    grid-column: span 1;
-    aspect-ratio: 4 / 5;
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .deck {
@@ -610,8 +597,7 @@ p {
 
   .hero__media img,
   .reveal,
-  .hero__content,
-  .film-frame img {
+  .hero__content {
     animation: none !important;
     transition: none !important;
     transform: none !important;
