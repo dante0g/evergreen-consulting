@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
 const FILM_IMAGES = Array.from({ length: 13 }, (_, i) => {
   const n = String(i + 1).padStart(2, "0");
-  return `/media/manos-agave/film/film-${n}.jpg`;
+  return asset(`media/manos-agave/film/film-${n}.jpg`);
 });
 
 const PHOTOGRAPHER_SLOTS = 24;
@@ -67,10 +70,10 @@ export default function App() {
       <header className="hero">
         <div className="hero__media" aria-hidden="true">
           <img
-            src="/media/manos-agave/film/film-05.jpg"
+            src={asset("media/manos-agave/film/film-05.jpg")}
             alt=""
             width={1600}
-            height={2000}
+            height={1081}
           />
           <div className="hero__veil" />
         </div>
@@ -138,9 +141,9 @@ export default function App() {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/media/manos-agave/film/film-09.jpg"
+                poster={asset("media/manos-agave/film/film-09.jpg")}
               >
-                <source src="/media/manos-agave/hero.mp4" type="video/mp4" />
+                <source src={asset("media/manos-agave/hero.mp4")} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
