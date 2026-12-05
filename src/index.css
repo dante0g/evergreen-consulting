@@ -445,10 +445,10 @@ p {
   transform: scale(1.04);
 }
 
-.film-frame:nth-child(5),
-.film-frame:nth-child(8) {
+.film-frame:nth-child(4),
+.film-frame:nth-child(9) {
   grid-column: span 2;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: 3 / 2;
 }
 
 /* ——— Deck placeholder ——— */
